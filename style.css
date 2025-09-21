@@ -1,0 +1,319 @@
+/* --- Variables & Global Styles --- */
+:root {
+    --primary-dark: #0d1b2a;
+    --secondary-dark: #1b263b;
+    --primary-light: #e0e1dd;
+    --accent-color: #415a77;
+    --highlight-color: #778da9;
+    --font-family: 'Poppins', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--primary-dark);
+    color: var(--primary-light);
+    line-height: 1.7;
+}
+
+/* --- Logo & Navigation --- */
+header {
+    background-color: rgba(13, 27, 42, 0.8);
+    backdrop-filter: blur(10px);
+    padding: 1rem 5%;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    transition: background-color 0.4s ease;
+}
+
+header.scrolled {
+    background-color: var(--primary-dark);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--primary-light);
+}
+
+.logo-accent {
+    color: var(--highlight-color);
+    font-weight: 400;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+}
+
+nav ul li {
+    margin-left: 30px;
+}
+
+nav ul li a {
+    color: var(--primary-light);
+    text-decoration: none;
+    font-weight: 500;
+    position: relative;
+    padding-bottom: 5px;
+}
+
+nav ul li a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--highlight-color);
+    transition: width 0.3s ease;
+}
+
+nav ul li a:hover::after {
+    width: 100%;
+}
+
+/* --- Hero Section --- */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 5%;
+    background: linear-gradient(rgba(13, 27, 42, 0.9), rgba(13, 27, 42, 0.9)), url('https://images.unsplash.com/photo-1598361596482-3673a4355a29?q=80&w=1932') center/cover no-repeat;
+}
+
+.hero-content {
+    max-width: 800px;
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+}
+
+.hero-content p {
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    color: var(--primary-light);
+    opacity: 0.9;
+}
+
+.cta-button {
+    background-color: var(--highlight-color);
+    color: var(--primary-light);
+    padding: 15px 30px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: 600;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.cta-button:hover {
+    background-color: var(--accent-color);
+    transform: translateY(-5px);
+}
+
+/* --- General Content Sections --- */
+.content-section, .content-section-dark {
+    padding: 80px 5%;
+    text-align: center;
+}
+
+.content-section-dark {
+    background-color: var(--secondary-dark);
+}
+
+h2 {
+    font-size: 2.8rem;
+    margin-bottom: 40px;
+    font-weight: 600;
+}
+
+/* --- Services Section --- */
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.service-card {
+    background-color: var(--secondary-dark);
+    padding: 30px;
+    border-radius: 10px;
+    border-left: 5px solid var(--accent-color);
+    text-align: left;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.service-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    color: var(--highlight-color);
+}
+
+/* --- Process Section --- */
+.process-steps {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.step {
+    flex-basis: 30%;
+    min-width: 280px;
+}
+
+.step h4 {
+    font-size: 1.4rem;
+    color: var(--highlight-color);
+    margin-bottom: 10px;
+}
+
+/* --- Contact Form Styles --- */
+#contact-form {
+    max-width: 700px;
+    margin: 40px auto 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+#contact-form input, #contact-form textarea {
+    width: 100%;
+    padding: 15px;
+    background-color: var(--secondary-dark);
+    border: 1px solid var(--accent-color);
+    border-radius: 5px;
+    color: var(--primary-light);
+    font-size: 1rem;
+    font-family: var(--font-family);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#contact-form input:focus, #contact-form textarea:focus {
+    outline: none;
+    border-color: var(--highlight-color);
+    box-shadow: 0 0 10px rgba(119, 141, 169, 0.5);
+}
+
+#contact-form input::placeholder, #contact-form textarea::placeholder {
+    color: var(--primary-light);
+    opacity: 0.7;
+}
+
+#contact-form button {
+    background-color: var(--highlight-color);
+    color: var(--primary-light);
+    padding: 15px 30px;
+    border: none;
+    border-radius: 5px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+#contact-form button:hover {
+    background-color: var(--accent-color);
+    transform: translateY(-5px);
+}
+
+.contact-separator {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    max-width: 700px;
+    margin: 40px auto;
+    color: var(--accent-color);
+}
+.contact-separator::before, .contact-separator::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid var(--accent-color);
+}
+.contact-separator span {
+    padding: 0 15px;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* --- Contact Details --- */
+.contact-details {
+    margin-top: 0;
+}
+
+.contact-item {
+    margin: 20px 0;
+    font-size: 1.2rem;
+}
+
+.contact-item span {
+    color: var(--highlight-color);
+    display: block;
+    font-size: 1rem;
+    margin-bottom: 5px;
+}
+
+.contact-item a {
+    color: var(--primary-light);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.contact-item a:hover {
+    color: var(--highlight-color);
+}
+
+/* --- Footer --- */
+footer {
+    background-color: var(--secondary-dark);
+    text-align: center;
+    padding: 20px 5%;
+    font-size: 0.9rem;
+}
+
+/* --- Scroll Animation Classes --- */
+.hidden {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.show {
+    opacity: 1;
+    transform: translateY(0);
+}
